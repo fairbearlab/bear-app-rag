@@ -29,6 +29,11 @@ All notable changes to bear-rag will be documented in this file.
 
 ### Security
 
+- Bumped locked transitive dependencies to clear pip-audit findings: aiohttp 3.14.5,
+  certifi 2026.11.20, filelock 4.6.0, multidict 7.2.1, oauthlib 4.0.1, OpenTelemetry
+  1.46.1, pillow 13.0.0 (via fastembed 0.10.0 in the `research` extra), virtualenv 21.18.0.
+- `pip-audit` now also ignores PYSEC-2026-4403/4404/4405/4406 (orjson, no fixed release;
+  only reachable through chromadb's unused HTTP client/server). See SECURITY.md.
 - Documented chromadb PYSEC-2026-311 (HTTP-server pre-auth RCE, no fixed release yet) in
   the README: this project uses the in-process client and never runs that server.
 - Risk-accepted three further chromadb 1.5.9 advisories with the same HTTP-server-only

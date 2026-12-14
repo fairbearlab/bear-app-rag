@@ -45,6 +45,16 @@ this process's own default ONNX embedding function; an attacker would already ne
 access to the local Chroma directory. CI's `pip-audit` step (and `make audit`) ignores
 these four IDs; each ignore is removed once a fixed release ships.
 
+orjson 3.12.0, a chromadb dependency, carries four memory-safety advisories with no fixed
+release (3.13.0, the latest, is still affected):
+[PYSEC-2026-4403 / GHSA-8w9h-qcf8-jg86](https://github.com/advisories/GHSA-8w9h-qcf8-jg86),
+[PYSEC-2026-4404 / GHSA-gxwc-9pfr-x84p](https://github.com/advisories/GHSA-gxwc-9pfr-x84p),
+[PYSEC-2026-4405 / GHSA-xx49-6mph-j9xm](https://github.com/advisories/GHSA-xx49-6mph-j9xm) and
+[PYSEC-2026-4406 / GHSA-x24x-6cph-g679](https://github.com/advisories/GHSA-x24x-6cph-g679).
+chromadb calls orjson only from its HTTP client and server modules, which the embedded
+`PersistentClient` does not use, and bear-rag never imports orjson itself. CI and
+`make audit` ignore these four IDs until a fixed orjson release ships.
+
 ## What's already in place
 
 - Dependencies are monitored by Dependabot; CI runs a vulnerability scan on every push.

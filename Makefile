@@ -33,7 +33,11 @@ audit: ## pip-audit against the locked dependency set (same invocation as CI)
 		--ignore-vuln PYSEC-2026-311 \
 		--ignore-vuln PYSEC-2026-3813 \
 		--ignore-vuln PYSEC-2026-3814 \
-		--ignore-vuln PYSEC-2026-3815
+		--ignore-vuln PYSEC-2026-3815 \
+		--ignore-vuln PYSEC-2026-4403 \
+		--ignore-vuln PYSEC-2026-4404 \
+		--ignore-vuln PYSEC-2026-4405 \
+		--ignore-vuln PYSEC-2026-4406
 	rm -f requirements-audit.txt
 
 check: lint typecheck test eval ## Everything CI runs, minus the audit

@@ -89,9 +89,20 @@ jobs:
             `# GHSA-xph7-9rjv-w5fr: SimpleRBACAuthorizationProvider ignores` \
             `# tenant/db/collection scope; we don't run chromadb's auth/authz layer at` \
             `# all (embedded, single-process, no server). No fixed release yet.` \
-            --ignore-vuln PYSEC-2026-3815
-          # Revisit all four ignores when chromadb > 1.5.9 ships:
+            --ignore-vuln PYSEC-2026-3815 \
+            `# orjson 3.12.0 (pulled in only by chromadb): PYSEC-2026-4403..4406 are` \
+            `# memory-safety bugs in orjson.dumps/loads with no fixed release (3.13.0` \
+            `# is still affected). chromadb calls orjson only in its HTTP client and` \
+            `# server modules (api/fastapi.py, api/base_http_client.py, server/), which` \
+            `# PersistentClient never imports into the request path; bear_rag does not` \
+            `# use orjson.` \
+            --ignore-vuln PYSEC-2026-4403 \
+            --ignore-vuln PYSEC-2026-4404 \
+            --ignore-vuln PYSEC-2026-4405 \
+            --ignore-vuln PYSEC-2026-4406
+          # Revisit the four chromadb ignores when chromadb > 1.5.9 ships:
           # https://github.com/chroma-core/chroma/issues/6717
+          # Revisit the four orjson ignores when an orjson release > 3.13.0 fixes them.
 
   eval:
     # The flagship benchmark. Deterministic with committed fixtures, so enforce it in
